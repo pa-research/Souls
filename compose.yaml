@@ -27,7 +27,7 @@ x-app: &app
 
 services:
   db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: souls
@@ -110,7 +110,7 @@ services:
   # Restore with ./deploy/compose/restore.sh; see the README.
   backup:
     <<: *hardening
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     init: true
     entrypoint: ["souls-backup", "loop"]
